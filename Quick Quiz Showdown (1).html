@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick Quiz Showdown</title>
+<meta name="claude:search" content="A fast quiz game for friends and classmates. Three rounds of 20 questions for university students about UNICAL, Cross River State, Nigeria, history, current affairs, campus life and relationships, with 5 seconds per question. Each player plays on their own phone, the host sees the leaderboard. Similar to a party trivia game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#6b7385;--accent:#4f46e5;--ok:#16a34a;--bad:#dc2626;--line:#e3e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c202c;--text:#eceef5;--muted:#9aa2b5;--accent:#818cf8;--ok:#4ade80;--bad:#f87171;--line:#2c3243;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c202c;--text:#eceef5;--muted:#9aa2b5;--accent:#818cf8;--ok:#4ade80;--bad:#f87171;--line:#2c3243;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 12px;text-align:center}
+button{font:inherit;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.primary{background:var(--accent);color:#fff;border-color:var(--accent);width:100%;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.muted{color:var(--muted);font-size:.9rem}
+.msg{font-weight:700;font-size:1.15rem;margin:8px 0}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.big{font-size:2rem;font-weight:800;text-align:center;margin:8px 0}
+.chip{display:inline-block;background:var(--line);border-radius:20px;padding:4px 12px;margin:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎯 Quick Quiz Showdown</h1>
+<div id="app"></div>
+</main>
+<script>
+var RAW=[[
+"What is the motto of the University of Calabar?|Knowledge for Service|Learning for Life|Truth and Light|Wisdom and Honour|0","In which city is UNICAL located?|Uyo|Calabar|Port Harcourt|Enugu|1","Which festival is called “Africa’s Biggest Street Party”?|Argungu Festival|Calabar Carnival|Eyo Festival|Osun-Osogbo|1","Which mountain resort is found in Cross River State?|Obudu Mountain Resort|Jos Plateau Resort|Olumo Rock|Idanre Hills|0","Who is the governor of Cross River State?|Bassey Otu|Ben Ayade|Liyel Imoke|Donald Duke|0",
+"Nigeria gained independence in which year?|1957|1960|1963|1966|1","Who was Nigeria’s first President?|Nnamdi Azikiwe|Obafemi Awolowo|Yakubu Gowon|Sani Abacha|0","What is the capital of Nigeria?|Lagos|Kaduna|Abuja|Ibadan|2","Who is the President of Nigeria?|Bola Tinubu|Muhammadu Buhari|Goodluck Jonathan|Atiku Abubakar|0","Which body conducts the UTME for university admission?|WAEC|NECO|JAMB|NUC|2",
+"Graduates serve the nation for one year in which scheme?|NYSC|NDLEA|NIMC|NNPC|0","Your crush replies “K” to your long message. That is...|Dry texting|Hot love|A proposal|A gift|0","What is “ghosting” in relationships?|Disappearing without explanation|Visiting a haunted house|Sending a gift|Cooking together|0","A “red flag” in a relationship is...|A warning sign|A national flag|A gift|A date|0","Which of these is one of the five love languages?|Words of affirmation|Group chats|Free Wi-Fi|Night reading|0",
+"What does CGPA stand for?|Cumulative Grade Point Average|Campus Grade Pass Award|Central Grade Point Allowance|Class Grade Point Area|0","A “carryover” means...|A course you must retake|A free pass|Extra hostel space|A scholarship|0","Which phrase do students love to hear?|Class is cancelled|Surprise test today|Assignment due tomorrow|Attendance is compulsory|0","Your lecturer says “this one is not for exam.” It will most likely...|Appear in the exam|Never appear|Be cancelled|Be free marks|0","Fun poll: who would you vote for in the 2027 presidential election?|Atiku Abubakar|Peter Obi|Bola Tinubu|Someone else or undecided|P"],[
+"Which Scottish missionary in Calabar worked to stop the killing of twins?|Mary Slessor|Florence Nightingale|Queen Amina|Funmilayo Ransome-Kuti|0","Which is the major indigenous language of Calabar?|Efik|Hausa|Igbo|Yoruba|0","Which soup is popular in Efik and Cross River cuisine?|Edikang Ikong|Efo Riro|Oha|Gbegiri|0","Calabar is nicknamed...|Canaan City|Garden City|Centre of Excellence|Gateway City|0","Which rare primate lives in the forests of Cross River State?|Gorilla|Lion|Giraffe|Zebra|0",
+"The Nigerian Civil War lasted from 1967 to...|1970|1975|1966|1980|0","Which river meets the Niger at Lokoja?|Benue|Cross River|Congo|Nile|0","Who was Nigeria’s first Prime Minister?|Tafawa Balewa|Ahmadu Bello|Murtala Mohammed|Sani Abacha|0","When is Nigeria’s Independence Day?|October 1|June 12|May 29|January 1|0","Which Nigerian won the Nobel Prize in Literature in 1986?|Wole Soyinka|Chinua Achebe|Chimamanda Adichie|Ben Okri|0",
+"Which famous rock is found near Abuja?|Zuma Rock|Table Mountain|Uluru|Rock of Gibraltar|0","Which Nigerian singer is called the “African Giant”?|Burna Boy|Wizkid|Davido|Rema|0","Who built a huge oil refinery in Lagos?|Aliko Dangote|Femi Otedola|Mike Adenuga|Tony Elumelu|0","What is the nickname of Nigeria’s men’s football team?|Super Eagles|Black Stars|Indomitable Lions|Elephants|0","Your partner says “I’m fine” but looks upset. They are...|Probably not fine|Truly fine|Asleep|Joking|0",
+"Which is a green flag in a relationship?|Good communication|Hiding your phone|Stalking|Ignoring calls|0","A “situationship” is...|A relationship with no clear label|An official marriage|A group project|A job|0","What is “benching” in dating?|Keeping someone as a backup option|Sitting on a bench|Going to the gym|Breaking up|0","What is a student’s biggest nightmare?|Forgetting the exam date|Free food|A long holiday|A scholarship|0","Light goes off the night before your exam. You...|Use your phone torch and keep reading|Sleep|Cry|Dance|0"],[
+"Which is a popular tourist site in Calabar?|Tinapa|Eko Atlantic|Yankari|Kano Gate|0","The Calabar Carnival holds in which month?|December|March|June|September|0","Cross River State shares a border with which country?|Cameroon|Ghana|Niger|Benin|0","Calabar is the capital of which state?|Cross River|Akwa Ibom|Rivers|Bayelsa|0","When is Nigeria’s next presidential election scheduled?|January 16, 2027|March 6, 2027|May 29, 2027|October 1, 2027|0",
+"Which city was Nigeria’s capital before Abuja?|Lagos|Kano|Ibadan|Calabar|0","Who wrote the novel Things Fall Apart?|Chinua Achebe|Wole Soyinka|Buchi Emecheta|Cyprian Ekwensi|0","Democracy Day in Nigeria is celebrated on...|June 12|May 29|October 1|December 25|0","Which union of lecturers often goes on strike in Nigerian universities?|ASUU|NAFDAC|FRSC|NIMC|0","Who is known as the father of Afrobeat?|Fela Kuti|Davido|Flavour|Ebenezer Obey|0",
+"Nollywood is Nigeria’s...|Film industry|Football league|Bank|Airline|0","Who won the 2013 Africa Cup of Nations?|Nigeria|Ghana|Egypt|Zambia|0","Super Falcons is the national team for women’s...|Football|Basketball|Boxing|Tennis|0","Which Nigerian city is called the Centre of Excellence?|Lagos|Abuja|Calabar|Kano|0","It is month-end and you are broke. Best date idea?|A walk and snacks|A private jet|A yacht|A five-star dinner|0",
+"Your partner saw your message but has not replied for hours. You...|Wait calmly|Send 50 messages|Show up unannounced|Post a sad status|0","“Cuffing season” means...|When people look for partners in cold months|A handcuff sale|Exam season|Harvest time|0","In Nigerian slang, “sapa” means...|Being broke|Being rich|Being tired|Being late|0","In Nigerian slang, “japa” means...|Emigrating abroad|Dancing|Cooking|Arguing|0","Fun poll: which issue matters most to you in the next government?|Security|Jobs and the economy|Education and ASUU strikes|Electricity and fuel prices|P"]];
+var TIME=5,L=["A","B","C","D"],me=null,r=0,qi=0,cur=null,tm=null,left=TIME,locked=false,db=null,isOwner=false,uid=null,screen="home",sent=false,unsub=null,dbRows=[],MAX=0;
+RAW.forEach(function(rd){rd.forEach(function(x){if(x.split("|")[5]!=="P")MAX++})});
+var $=function(i){return document.getElementById(i)},app=$("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function tot(p){return p.s[0]+p.s[1]+p.s[2]}
+function rank(a){return a.slice().sort(function(x,y){return tot(y)-tot(x)||y.t-x.t})}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function dec(c){return JSON.parse(decodeURIComponent(escape(atob(c))))}
+function getManual(){try{return JSON.parse(localStorage.getItem("quizManual")||"[]")||[]}catch(e){return[]}}
+function setManual(a){try{localStorage.setItem("quizManual",JSON.stringify(a))}catch(e){}}
+
+function home(){screen="home";
+  app.innerHTML='<div class="card"><p><b>How it works</b><br>3 rounds · 20 questions each · 5 seconds per question. Topics: UNICAL, Cross River, Nigeria, history, current affairs, campus life and relationships. Answer fast, because speed breaks ties. The host announces the winner!</p><label class="muted">Your name</label><input id="nm" maxlength="24" placeholder="Enter your name"><button class="primary" id="st">Start game</button>'+(isOwner?'<button id="hb" style="width:100%;margin-top:10px">🔒 Host dashboard (only you see this)</button>':'')+'</div>';
+  $("st").onclick=function(){var n=$("nm").value.trim()||"Player";
+    me={id:uid||("g"+Math.random().toString(36).slice(2,10)),n:n,s:[0,0,0],t:0,p:[null,null],done:false};r=0;sent=false;save();intro()};
+  if(isOwner)$("hb").onclick=host}
+
+async function save(){if(!db||!me)return;
+  try{await db.doc("players/"+me.id).set({name:me.n,s:me.s,t:Math.round(me.t*10)/10,p:me.p,done:me.done,rd:r+1,at:Date.now()});sent=true}catch(e){sent=false}}
+
+function intro(){screen="play";
+  app.innerHTML='<div class="card" style="text-align:center"><div class="muted">'+esc(me.n)+'</div><div class="big">Round '+(r+1)+' of 3</div><p>20 questions · 5 seconds each. Ready?</p><button class="primary" id="go">Start!</button></div>';
+  $("go").onclick=function(){qi=0;ask()}}
+
+function ask(){locked=false;left=TIME;var d=RAW[r][qi].split("|"),poll=d[5]==="P",opts=[];
+  for(var i=1;i<=4;i++)opts.push({t:d[i],c:!poll&&(i-1)==+d[5]});shuffle(opts);
+  cur={q:d[0],o:opts,poll:poll,a:poll?"":L[opts.map(function(o){return o.c}).indexOf(true)]};
+  app.innerHTML='<div class="card"><div class="muted">'+esc(me.n)+' · Round '+(r+1)+' · Question '+(qi+1)+'/20 · Score '+me.s[r]+'</div><div class="bar"><i id="bf"></i></div>'+(poll?'<div class="muted">🗳️ Fun opinion poll — not scored</div>':'')+'<h2 style="font-size:1.2rem;margin:8px 0">'+esc(cur.q)+'</h2>'+
+  opts.map(function(o,i){return '<button class="opt" data-i="'+i+'"><b>'+L[i]+'.</b> '+esc(o.t)+'</button>'}).join("")+'<div id="fb"></div></div>';
+  Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){answer(+b.dataset.i)}});
+  var t0=Date.now();clearInterval(tm);
+  tm=setInterval(function(){left=TIME-(Date.now()-t0)/1000;if(left<=0){left=0;answer(-1)}var f=$("bf");if(f)f.style.width=(left/TIME*100)+"%"},100)}
+
+function answer(i){if(locked)return;locked=true;clearInterval(tm);var fb;
+  var btns=app.querySelectorAll(".opt");Array.prototype.forEach.call(btns,function(b){b.disabled=true});
+  if(cur.poll){if(i>=0){me.p[r===0?0:1]=cur.o[i].t;btns[i].classList.add("ok");fb='<div class="msg">🗳️ Thanks! Your opinion is noted.</div>'}else fb='<div class="msg">⏱️ No vote recorded.</div>'}
+  else{Array.prototype.forEach.call(btns,function(b,k){if(cur.o[k].c)b.classList.add("ok")});
+    if(i>=0&&cur.o[i].c){me.s[r]++;me.t+=left;fb='<div class="msg" style="color:var(--ok)">✅ Correct! Answer: '+cur.a+'</div>'}
+    else{if(i>=0)btns[i].classList.add("bad");fb='<div class="msg" style="color:var(--bad)">❌ '+(i<0?"Time’s up!":"Wrong!")+' You failed. Answer: '+cur.a+'</div>'}}
+  $("fb").innerHTML=fb;
+  setTimeout(function(){qi++;if(qi<20)ask();else roundEnd()},1400)}
+
+function roundEnd(){var last=r===2,got=me.s[r];if(last)me.done=true;save();
+  if(last)return final();
+  app.innerHTML='<div class="card" style="text-align:center"><div class="muted">Round '+(r+1)+' complete</div><div class="big">'+got+' points</div><button class="primary" id="nx">Start Round '+(r+2)+'</button></div>';
+  $("nx").onclick=function(){r++;intro()}}
+
+async function final(){
+  app.innerHTML='<div class="card" style="text-align:center"><div class="muted">'+esc(me.n)+', you are done!</div><div class="big">'+tot(me)+' / '+MAX+'</div><p class="muted">Round scores: '+me.s.join(" · ")+'</p><p>The host will announce the winner. 🏆</p><div id="sd" class="muted">Sending your score to the host...</div></div>';
+  await save();
+  var msg='Quiz result for '+me.n+': '+tot(me)+'/'+MAX+' (rounds '+me.s.join(", ")+'). ['+enc({n:me.n,s:me.s,t:Math.round(me.t*10)/10,p:me.p})+']';
+  if(sent){$("sd").textContent="✅ Your score was sent to the host."}
+  else{$("sd").innerHTML='Your score could not be sent automatically. Please send this message to the host:<textarea id="tx" readonly rows="4" style="margin-top:8px">'+esc(msg)+'</textarea><button class="primary" id="wa">Send on WhatsApp</button><button id="cp" style="width:100%;margin-top:8px">Copy message</button>';
+    $("wa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")};
+    $("cp").onclick=function(){try{navigator.clipboard.writeText(msg);$("cp").textContent="Copied ✓"}catch(e){$("tx").select()}}}}
+
+function allRows(){return dbRows.concat(getManual())}
+function host(){screen="host";
+  app.innerHTML='<div class="card"><b>🔒 Host dashboard</b> <span class="muted">(only you can see this)</span><div id="lb" style="margin-top:8px"></div></div><div class="card"><b>Fun poll results</b><div class="muted">Opinions of players only. This is not an official poll.</div><div id="pl"></div></div><div class="card"><label class="muted">Add a player’s result: paste the message they sent you</label><textarea id="ps" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)"></textarea><button class="primary" id="ap" style="margin-top:8px">Add result</button><div id="pm" class="muted"></div></div><button id="bk" style="width:100%;margin-bottom:8px">← Back to game</button><button id="rs" style="width:100%">Reset all players</button>';
+  if(db){try{unsub=db.collection("players").onSnapshot(function(sn){dbRows=sn.docs.map(function(d){var x=d.data()||{};return{id:d.id,n:x.name||"Player",s:x.s||[0,0,0],t:x.t||0,p:x.p||[],done:!!x.done,rd:x.rd||1}});if(screen==="host")draw()},function(){})}catch(e){}}
+  $("ap").onclick=function(){var m=getManual(),n=0,re=/\[([A-Za-z0-9+\/=]{12,})\]/g,x;
+    while((x=re.exec($("ps").value))){try{var o=dec(x[1]);if(!m.some(function(q){return q.id===x[1]})){m.push({id:x[1],n:String(o.n).slice(0,24),s:o.s,t:o.t||0,p:o.p||[],done:true,rd:3});n++}}catch(e){}}
+    setManual(m);$("ps").value="";$("pm").textContent=n+" result(s) added";draw()};
+  $("bk").onclick=function(){if(unsub){try{unsub()}catch(e){}unsub=null}home()};
+  $("rs").onclick=function(){if(!$("rs").dataset.s){$("rs").dataset.s=1;$("rs").textContent="Tap again to confirm reset";return}
+    setManual([]);dbRows.forEach(function(x){try{db.doc("players/"+x.id).delete()}catch(e){}});dbRows=[];delete $("rs").dataset.s;$("rs").textContent="Reset all players";draw()};
+  draw()}
+function draw(){var rows=rank(allRows());
+  $("lb").innerHTML=rows.length?rows.map(function(p,i){return '<div class="row"><span>'+(i==0?"🥇 ":i==1?"🥈 ":i==2?"🥉 ":(i+1)+". ")+esc(p.n)+' <span class="muted">'+(p.done?"finished":"playing round "+p.rd)+' · '+p.s.join("/")+'</span></div><b>'+tot(p)+' pts</b></div>'}).join(""):'<p class="muted">No players yet. Players appear here as they play.</p>';
+  var q=["Who would you vote for in the 2027 presidential election?","Which issue matters most to you?"],h="";
+  for(var k=0;k<2;k++){var c={};rows.forEach(function(p){var v=p.p&&p.p[k];if(v)c[v]=(c[v]||0)+1});
+    h+='<p style="margin:10px 0 4px"><b>'+q[k]+'</b></p>'+(Object.keys(c).length?Object.keys(c).map(function(o){return '<div class="row"><span>'+esc(o)+'</span><b>'+c[o]+'</b></div>'}).join(""):'<span class="muted">No votes yet</span>')}
+  $("pl").innerHTML=h}
+
+home();
+(async function(){try{if(typeof claude==="undefined")return;var u=await claude.use("user");if(u){isOwner=!!(await u.isOwner());uid=await u.id()}db=await claude.use("db")}catch(e){}
+  if(screen==="home"&&$("nm")&&!$("nm").value)home()})();
+</script>
+</body>
+</html>
